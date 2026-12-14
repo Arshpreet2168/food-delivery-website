@@ -1,0 +1,593 @@
+/* ==========================================================================
+   QuickBite — Restaurant Discovery & Food Delivery Stylesheet
+   ========================================================================== */
+
+:root {
+  --primary: #ff5a1f;
+  --primary-dark: #e0430b;
+  --primary-light: #fff1eb;
+  --secondary: #10b981;
+  --accent-gold: #f59e0b;
+  --bg-page: #f8fafc;
+  --bg-card: #ffffff;
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --border-subtle: #e2e8f0;
+  --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 10px 24px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 18px 36px rgba(15, 23, 42, 0.14);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.25s ease, background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  transition: color 0.25s ease, background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+/* Clear :focus outline for keyboard navigation on all links and buttons */
+a:focus,
+button:focus {
+  outline: 3px solid #ff5a1f;
+  outline-offset: 3px;
+}
+
+/* Tactile press-down effect on buttons */
+button:active,
+.btn-explore:active {
+  transform: scale(0.97);
+}
+
+/* ==========================================================================
+   Step 1: Header & Navigation (Flexbox)
+   ========================================================================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-subtle);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 76px;
+  gap: 16px;
+}
+
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  border-radius: 10px;
+}
+
+.logo-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #ff5a1f, #f59e0b);
+  font-size: 1.2rem;
+  box-shadow: 0 4px 10px rgba(255, 90, 31, 0.28);
+}
+
+.logo-accent {
+  color: var(--primary);
+}
+
+.nav-list {
+  display: flex;
+  list-style: none;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-link {
+  position: relative;
+  display: inline-block;
+  padding: 8px 14px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  border-radius: 8px;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 4px;
+  height: 2px;
+  background-color: var(--primary);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.25s ease;
+}
+
+.nav-link:hover {
+  color: var(--primary);
+  background-color: var(--primary-light);
+}
+
+.nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+.btn-login {
+  padding: 10px 22px;
+  border-radius: 9999px;
+  background-color: var(--text-main);
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
+}
+
+.btn-login:hover {
+  background-color: var(--primary);
+  box-shadow: 0 6px 16px rgba(255, 90, 31, 0.3);
+}
+
+/* ==========================================================================
+   Step 2: Promotional Banner
+   ========================================================================== */
+
+@keyframes bannerEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.promo-banner {
+  position: relative;
+  overflow: hidden;
+  padding: 72px 0;
+  background: linear-gradient(135deg, #1e1b4b 0%, #31102f 50%, #7c2d12 100%);
+  color: #ffffff;
+  text-align: center;
+}
+
+.promo-banner::after {
+  content: "";
+  position: absolute;
+  top: -80px;
+  right: -80px;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 90, 31, 0.28) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.banner-content {
+  position: relative;
+  z-index: 1;
+  max-width: 740px;
+  animation: bannerEntrance 0.75s ease backwards;
+}
+
+.banner-tag {
+  display: inline-block;
+  margin-bottom: 18px;
+  padding: 6px 16px;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #fed7aa;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.banner-heading {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: clamp(2rem, 4.4vw, 3.1rem);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  margin-bottom: 16px;
+}
+
+/* Decorative ::before element on the promotional banner heading */
+.banner-heading::before {
+  content: "✦ ";
+  color: var(--accent-gold);
+  text-shadow: 0 0 18px rgba(245, 158, 11, 0.75);
+}
+
+.banner-subtitle {
+  font-size: 1.05rem;
+  color: #e2e8f0;
+  max-width: 600px;
+  margin: 0 auto 28px;
+}
+
+.btn-explore {
+  display: inline-block;
+  padding: 14px 32px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #ff5a1f, #f97316);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+  box-shadow: 0 10px 24px rgba(255, 90, 31, 0.35);
+}
+
+.btn-explore:hover {
+  background: linear-gradient(135deg, #e0430b, #ea580c);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(255, 90, 31, 0.45);
+}
+
+/* ==========================================================================
+   Step 3, 4 & 5: Restaurant Listing Grid, Pseudo-Selectors & Animations
+   ========================================================================== */
+
+@keyframes cardEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.restaurants-section {
+  padding: 64px 0 80px;
+}
+
+.section-header {
+  margin-bottom: 36px;
+}
+
+.section-heading {
+  display: block;
+  position: relative;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: clamp(1.65rem, 3vw, 2.25rem);
+  font-weight: 800;
+  color: var(--text-main);
+  letter-spacing: -0.02em;
+  padding-bottom: 14px;
+  margin-bottom: 12px;
+}
+
+/* Enlarge and color the first letter of the restaurant section heading */
+.section-heading::first-letter {
+  font-size: 1.38em;
+  color: var(--primary);
+}
+
+/* Decorative underline bar beneath the restaurant section heading */
+.section-heading::after {
+  content: "";
+  display: block;
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 78px;
+  height: 4px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #ff5a1f, #f59e0b);
+}
+
+.section-subtitle {
+  color: var(--text-muted);
+  font-size: 1rem;
+  max-width: 620px;
+}
+
+/* Flexbox wrapping grid with 24px gap */
+.restaurant-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+/* Desktop (> 992px): 3 cards per row */
+.restaurant-card {
+  position: relative;
+  flex: 0 0 calc((100% - 48px) / 3);
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  animation: cardEntrance 0.55s ease backwards;
+}
+
+.restaurant-card:nth-child(1) { animation-delay: 0.05s; }
+.restaurant-card:nth-child(2) { animation-delay: 0.12s; }
+.restaurant-card:nth-child(3) { animation-delay: 0.19s; }
+.restaurant-card:nth-child(4) { animation-delay: 0.26s; }
+.restaurant-card:nth-child(5) { animation-delay: 0.33s; }
+.restaurant-card:nth-child(6) { animation-delay: 0.40s; }
+
+/* Distinct top border color and subtle background tint on odd cards (1, 3, 5) */
+.restaurant-card:nth-child(odd) {
+  border-top: 4px solid var(--primary);
+  background-color: #fffaf7;
+}
+
+/* Highlight card #1 as Featured Restaurant */
+.restaurant-card:first-child {
+  border: 2px solid var(--accent-gold);
+  border-top: 5px solid var(--accent-gold);
+  box-shadow: 0 10px 26px rgba(245, 158, 11, 0.16);
+}
+
+.restaurant-card:first-child::before {
+  content: "★ Featured";
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 3;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  box-shadow: 0 4px 12px rgba(217, 119, 6, 0.4);
+}
+
+/* Lift card slightly and deepen box-shadow on hover */
+.restaurant-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+}
+
+.card-image-wrap {
+  position: relative;
+  width: 100%;
+  height: 205px;
+  overflow: hidden;
+  background-color: #e2e8f0;
+}
+
+.card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.restaurant-card:hover .card-img {
+  transform: scale(1.06);
+}
+
+.offer-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #ff5a1f, #ea580c);
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow: 0 4px 12px rgba(234, 88, 12, 0.35);
+}
+
+.offer-badge--free {
+  background: linear-gradient(135deg, #059669, #10b981);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+}
+
+.card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.card-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.restaurant-name {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 1.18rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text-main);
+}
+
+.rating-pill {
+  flex-shrink: 0;
+  padding: 3px 9px;
+  border-radius: 9999px;
+  background-color: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #047857;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.food-category {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 14px;
+  margin-bottom: 16px;
+  border-top: 1px dashed var(--border-subtle);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.btn-order {
+  width: 100%;
+  padding: 11px 16px;
+  border-radius: 12px;
+  background-color: var(--primary-light);
+  color: var(--primary-dark);
+  font-size: 0.94rem;
+  font-weight: 700;
+}
+
+.btn-order:hover {
+  background-color: var(--primary);
+  color: #ffffff;
+  box-shadow: 0 6px 14px rgba(255, 90, 31, 0.25);
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+.site-footer {
+  background-color: var(--text-main);
+  color: #94a3b8;
+  padding: 36px 0;
+  text-align: center;
+}
+
+.footer-brand {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+
+.footer-brand span {
+  color: var(--primary);
+}
+
+.footer-copy {
+  font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   Step 6: Responsive Breakpoints (Media Queries)
+   ========================================================================== */
+
+/* Tablet (768px - 992px): 2 cards per row */
+@media (max-width: 992px) {
+  .restaurant-card {
+    flex: 0 0 calc((100% - 24px) / 2);
+  }
+
+  .nav-list {
+    gap: 2px;
+  }
+
+  .nav-link {
+    padding: 8px 10px;
+  }
+}
+
+/* Mobile (< 768px): 1 card per row & clean wrapping header */
+@media (max-width: 767px) {
+  .header-container {
+    flex-wrap: wrap;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    gap: 10px;
+  }
+
+  .main-nav {
+    order: 3;
+    width: 100%;
+    border-top: 1px solid var(--border-subtle);
+    padding-top: 10px;
+  }
+
+  .nav-list {
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .nav-link {
+    padding: 6px 8px;
+    font-size: 0.88rem;
+  }
+
+  .promo-banner {
+    padding: 52px 0;
+  }
+
+  .restaurants-section {
+    padding: 44px 0 60px;
+  }
+
+  .restaurant-card {
+    flex: 0 0 100%;
+  }
+}
